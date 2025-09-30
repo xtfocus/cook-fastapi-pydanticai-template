@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recipe Tester</title>
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 24px; max-width: 800px; }
+      h1 { margin-top: 0; }
+      input, button { padding: 8px 10px; font-size: 14px; }
+      button { cursor: pointer; }
+      .row { display: flex; gap: 8px; margin: 8px 0; }
+      pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow: auto; }
+      .muted { color: #666; font-size: 13px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 12px 0; }
+      .ok { color: #0a7a28; }
+      .warn { color: #8a6d3b; }
+      .err { color: #a94442; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+      label { display: block; font-weight: 600; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>Recipe API Tester</h1>
+    <div class="muted">Backend: <code id="apiBase"></code></div>
+
+    <label>Dish</label>
+    <div class="row">
+      <input id="dish" value="Ramen" />
+      <button id="btnSlow">Slow Cook</button>
+      <button id="btnAgent">Slow Cook (Agent)</button>
+    </div>
+
+    <div class="card">
+      <div>Last Task ID: <code id="taskId">(none)</code></div>
+      <div class="row">
+        <button id="btnStatus">Check Status</button>
+        <button id="btnAutoPoll">Auto-Poll 2s × 10</button>
+      </div>
+    </div>
+
+    <h3>Response</h3>
+    <pre id="output">(no response yet)</pre>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
